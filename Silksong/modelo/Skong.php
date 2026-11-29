@@ -2,35 +2,30 @@
 require_once("Inseto.php");
 
 class Skong extends Inseto{
-    private string $nome;
-    private string $armas;
+    private string $reino;
     private string $ferramentas;
     private int $rosarios;
-    private string $dublador;
 
-    public function getNome(): string
+
+    #[Override]
+    public function pegarReino()
     {
-        return $this->nome;
+        return "F";
     }
 
-    public function setNome(string $nome): self
+
+        public function getReino(): string
     {
-        $this->nome = $nome;
+        return $this->reino;
+    }
+
+    public function setReino(string $reino): self
+    {
+        $this->reino = $reino;
 
         return $this;
     }
 
-    public function getArmas(): string
-    {
-        return $this->armas;
-    }
-
-    public function setArmas(string $armas): self
-    {
-        $this->armas = $armas;
-
-        return $this;
-    }
 
     public function getFerramentas(): string
     {
@@ -56,15 +51,4 @@ class Skong extends Inseto{
         return $this;
     }
 
-    public function getDublador(): string
-    {
-        return $this->dublador;
-    }
-
-    public function setDublador(string $dublador): self
-    {
-        $this->dublador = $dublador;
-
-        return $this;
-    }
 }
