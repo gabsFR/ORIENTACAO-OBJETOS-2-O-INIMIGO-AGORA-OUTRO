@@ -1,7 +1,8 @@
 <?php
 require_once("Inseto.php");
 
-class Hknight extends Inseto{
+class Hknight extends Inseto
+{
     private string $reino;
     private string $amuletos;
     private int $geo;
@@ -10,7 +11,7 @@ class Hknight extends Inseto{
     {
         return "H";
     }
-    
+
     public function getReino(): string
     {
         return $this->reino;
@@ -47,5 +48,4 @@ class Hknight extends Inseto{
 
         return $this;
     }
-
 }
