@@ -1,7 +1,8 @@
 <?php
 require_once("Inseto.php");
 
-class Skong extends Inseto{
+class Skong extends Inseto
+{
     private string $reino;
     private string $ferramentas;
     private int $rosarios;
@@ -14,7 +15,7 @@ class Skong extends Inseto{
     }
 
 
-        public function getReino(): string
+    public function getReino(): string
     {
         return $this->reino;
     }
@@ -50,5 +51,4 @@ class Skong extends Inseto{
 
         return $this;
     }
-
 }
