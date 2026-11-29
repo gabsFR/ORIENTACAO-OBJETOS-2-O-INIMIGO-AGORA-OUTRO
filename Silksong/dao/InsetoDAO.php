@@ -2,12 +2,75 @@
 
 require_once("modelo/Inseto.php");
 require_once("modelo/Skong.php");
+require_once("modelo/Hknight.php");
 
 class InsetoDAO{
-    public function inserir(){
-        $sql = "INSERT INTO skong (especie, moradia, nome, armas, ferramentas, rosarios, dublador)
-                VALUES (?, ?, ?, ?, ?, ?, ?)";
-            $conexao = Conexao::getConexao();
+        public function inserir(Inseto $inseto) {
+        //Persistir o objeto $inseto no banco de dados
+        $sql = "INSERT INTO skong 
+                    (especie, moradia, nome, 
+                    armas, ferramentas, amuletos, rosarios, geo, dublador)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        
+        $conexao = Conexao::getConexao();
         $stm = $conexao->prepare($sql);
+        if($inseto instanceof Skong) {
+            $stm->execute(array(
+                $inseto->getEspecie(),
+                $inseto->getMoradia(),
+                $inseto->getNome(),
+                $inseto->getArmas(),
+                $inseto->getFerramentas(),
+                null,
+                $inseto->getRosarios(),
+                null,
+                $inseto->getDublador()
+            ));
+        
+        } else if($inseto instanceof Hknight) {
+            $stm->execute(array(
+                $inseto->getEspecie(),
+                $inseto->getMoradia(),
+                $inseto->getNome(),
+                $inseto->getArmas(),
+                null,
+                $inseto->getAmuletos(),
+                null,
+                $inseto->getGeo(),
+                $inseto->getDublador()
+            ));
+        }
+            
+    }
+
+    private function mapear(array $dados): array {
+        $insetos = array();
+    
+        foreach($dados as $d) {
+            $tipo = $d['tipo'];
+            
+            $inseto = null;
+            if($tipo == "H") {
+                $inseto = new Hknight();
+                $inseto->setAmuletos($d["amuletos"]);
+                $inseto->setGeo($d["geo"]);
+            } else if($tipo == "F") {
+                $inseto = new Skong();
+                $inseto->setFerramentas($d["ferramentas"]);
+                $inseto->setRosarios($d["rosarios"]);
+            } else
+                continue;
+
+            $inseto->setId($d["id"]);
+            $inseto->setEspecie($d["especie"]);
+            $inseto->setMoradia($d["moradia"]);
+            $inseto->setNome($d["nome"]);
+            $inseto->setArmas($d["especie"]);
+            $inseto->setDublador($d["dublador"]);
+
+            array_push($insetos, $inseto);
+        }
+
+        return $insetos;        
     }
 }
