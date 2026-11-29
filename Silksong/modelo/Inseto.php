@@ -1,6 +1,7 @@
 <?php
 
-abstract class Inseto{
+abstract class Inseto
+{
     protected int $id;
     private string $nome;
     protected string $especie;
