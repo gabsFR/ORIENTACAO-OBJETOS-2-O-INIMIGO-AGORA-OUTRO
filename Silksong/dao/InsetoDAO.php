@@ -4,18 +4,21 @@ require_once("modelo/Inseto.php");
 require_once("modelo/Skong.php");
 require_once("modelo/Hknight.php");
 
-class InsetoDAO{
-        public function inserir(Inseto $inseto) {
+class InsetoDAO
+{
+    public function inserir(Inseto $inseto)
+    {
         //Persistir o objeto $inseto no banco de dados
         $sql = "INSERT INTO skong 
-                    (especie, moradia, nome, 
+                    (reino, especie, moradia, nome, 
                     armas, ferramentas, amuletos, rosarios, geo, dublador)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
-        
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
         $conexao = Conexao::getConexao();
         $stm = $conexao->prepare($sql);
-        if($inseto instanceof Skong) {
+        if ($inseto instanceof Skong) {
             $stm->execute(array(
+                $inseto->pegarReino(),
                 $inseto->getEspecie(),
                 $inseto->getMoradia(),
                 $inseto->getNome(),
@@ -26,9 +29,9 @@ class InsetoDAO{
                 null,
                 $inseto->getDublador()
             ));
-        
-        } else if($inseto instanceof Hknight) {
+        } else if ($inseto instanceof Hknight) {
             $stm->execute(array(
+                $inseto->pegarReino(),
                 $inseto->getEspecie(),
                 $inseto->getMoradia(),
                 $inseto->getNome(),
@@ -40,26 +43,44 @@ class InsetoDAO{
                 $inseto->getDublador()
             ));
         }
-            
     }
 
-    private function mapear(array $dados): array {
+    public function listar()
+    {
+        $sql = "SELECT * FROM skong";
+
+        $conexao = Conexao::getConexao();
+        $stm = $conexao->prepare($sql);
+        $stm->execute();
+        $dados = $stm->fetchAll();
+
+        $insetos = $this->mapear($dados);
+        return $insetos;
+    }
+
+    private function mapear(array $dados): array
+    {
+
+        // print_r($dados);
+        // die();
+        
         $insetos = array();
-    
-        foreach($dados as $d) {
-            $tipo = $d['tipo'];
-            
+
+        foreach ($dados as $d) {
+            $reino = $d['reino'];
+
             $inseto = null;
-            if($tipo == "H") {
+            if ($reino == "H") {
                 $inseto = new Hknight();
                 $inseto->setAmuletos($d["amuletos"]);
                 $inseto->setGeo($d["geo"]);
-            } else if($tipo == "F") {
+            } else if ($reino == "F") {
                 $inseto = new Skong();
                 $inseto->setFerramentas($d["ferramentas"]);
                 $inseto->setRosarios($d["rosarios"]);
-            } else
+            } else {
                 continue;
+            }
 
             $inseto->setId($d["id"]);
             $inseto->setEspecie($d["especie"]);
@@ -71,6 +92,6 @@ class InsetoDAO{
             array_push($insetos, $inseto);
         }
 
-        return $insetos;        
+        return $insetos;
     }
 }
