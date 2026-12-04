@@ -9,7 +9,7 @@ class InsetoDAO
     public function inserir(Inseto $inseto)
     {
         //Persistir o objeto $inseto no banco de dados
-        $sql = "INSERT INTO skong 
+        $sql = "INSERT INTO Inseto 
                     (reino, especie, moradia, nome, 
                     armas, ferramentas, amuletos, rosarios, geo, dublador)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
@@ -47,7 +47,7 @@ class InsetoDAO
 
     public function listar()
     {
-        $sql = "SELECT * FROM skong";
+        $sql = "SELECT * FROM Inseto";
 
         $conexao = Conexao::getConexao();
         $stm = $conexao->prepare($sql);
@@ -58,23 +58,46 @@ class InsetoDAO
         return $insetos;
     }
 
+    public function buscarID($id){
+        $sql = "SELECT * FROM Inseto where id = $id";
+
+        $conexao = Conexao::getConexao();
+        $stm = $conexao->prepare($sql);
+        $stm->execute();
+        $dados = $stm->fetchAll();
+
+        if(count($dados) == 0)
+            return null;
+
+        $insetos = $this->mapear($dados);
+        return $insetos[0];
+    }
+
+    public function deletar($id){
+        $sql = "DELETE FROM Inseto where id = $id";
+
+        $conexao = Conexao::getConexao();
+        $stm = $conexao->prepare($sql);
+        $stm->execute();
+    }
+
     private function mapear(array $dados): array
     {
 
         // print_r($dados);
         // die();
-        
+
         $insetos = array();
 
         foreach ($dados as $d) {
             $reino = $d['reino'];
 
             $inseto = null;
-            if ($reino == "H") {
+            if ($reino == "Hallownest") {
                 $inseto = new Hknight();
                 $inseto->setAmuletos($d["amuletos"]);
                 $inseto->setGeo($d["geo"]);
-            } else if ($reino == "F") {
+            } else if ($reino == "Fiarlongo") {
                 $inseto = new Skong();
                 $inseto->setFerramentas($d["ferramentas"]);
                 $inseto->setRosarios($d["rosarios"]);
