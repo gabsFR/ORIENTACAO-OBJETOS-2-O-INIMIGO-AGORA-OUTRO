@@ -11,7 +11,23 @@ class Skong extends Inseto
     #[Override]
     public function pegarReino()
     {
-        return "F";
+        return "Fiarlongo";
+    }
+
+    #[Override]
+    public function __toString()
+    {
+        $dados = "⊰ " . $this->nome . " ⊱\n";
+        $dados .= "ID: " . $this->id . "\n";
+        $dados .= "Especie: " . $this->especie . "\n";
+        $dados .= "Reino: " . $this->pegarReino() . "\n";
+        $dados .= "Moradia: " . $this->moradia . "\n";
+        $dados .= "Armas: " . $this->armas . "\n";
+        $dados .= "Ferramentas: " . $this->ferramentas . "\n";
+        $dados .= "Rosarios: " . $this->rosarios . "\n";
+        $dados .= "Dublador: " . $this->dublador . "\n";
+
+        return $dados;
     }
 
 
