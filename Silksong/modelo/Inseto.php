@@ -3,13 +3,14 @@
 abstract class Inseto
 {
     protected int $id;
-    private string $nome;
+    protected string $nome;
     protected string $especie;
     protected string $moradia;
-    private string $armas;
-    private string $dublador;
+    protected string $armas;
+    protected string $dublador;
 
     abstract function pegarReino();
+    abstract function __toString();
 
     public function getId(): int
     {
