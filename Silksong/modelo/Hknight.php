@@ -6,10 +6,27 @@ class Hknight extends Inseto
     private string $reino;
     private string $amuletos;
     private int $geo;
+
     #[Override]
     public function pegarReino()
     {
-        return "H";
+        return "Hallownest";
+    }
+
+    #[Override]
+    public function __toString()
+    {
+        $dados = "⊰ " . $this->nome . " ⊱\n";
+        $dados .= "ID: " . $this->id . "\n";
+        $dados .= "Especie: " . $this->especie . "\n";
+        $dados .= "Reino: " . $this->pegarReino() . "\n";
+        $dados .= "Moradia: " . $this->moradia . "\n";
+        $dados .= "Armas: " . $this->armas . "\n";
+        $dados .= "Amuletos: " . $this->amuletos . "\n";
+        $dados .= "Geo: " . $this->geo . "\n";
+        $dados .= "Dublador: " . $this->dublador . "\n";
+
+        return $dados;
     }
 
     public function getReino(): string
